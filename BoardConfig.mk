@@ -50,6 +50,7 @@ ALLOW_MISSING_DEPENDENCIES := true
 TW_INCLUDE_CRYPTO := true
 TW_INCLUDE_CRYPTO_FBE := true
 TW_INCLUDE_FBE := true
+TW_INCLUDE_FBE_METADATA_DECRYPT := true
 TW_FORCE_KEYMASTER_VER := true
 TW_DEFAULT_KEYMASTER_VERSION := 3.0
 PLATFORM_VERSION := 99.87.36
@@ -93,6 +94,8 @@ TW_BRIGHTNESS_PATH := "/sys/class/backlight/panel/brightness"
 TW_CUSTOM_CPU_TEMP_PATH := "/sys/class/thermal/thermal_zone0/temp"
 TW_BACKUP_EXCLUSIONS := /data/fonts
 TW_INCLUDE_REPACKTOOLS := true
+TW_USE_NEW_MINADBD := true
+TW_INCLUDE_RESETPROP := true
 TW_EXCLUDE_DEFAULT_USB_INIT := true
 TW_EXTRA_LANGUAGES := false
 TW_DEFAULT_LANGUAGE := en
@@ -128,6 +131,6 @@ TARGET_KERNEL_ADDITIONAL_FLAGS := HOSTCFLAGS="-fuse-ld=lld -Wno-unused-command-l
 
 # DTBH packing and mkbootimg wrapper
 BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 --tags_offset 0x00000100 --dt $(OUT_DIR)/target/product/on7xreflte/obj/KERNEL_OBJ/arch/$(TARGET_ARCH)/boot/dtb.img
-BOARD_MKBOOTIMG_ARGS += --max-image-size 39845888 --expect-ramdisk-compression lzma
+BOARD_MKBOOTIMG_ARGS += --max-image-size 0x2000000 --expect-ramdisk-compression lzma
 BOARD_CUSTOM_MKBOOTIMG = $(DEVICE_PATH)/tools/mkbootimg-dt $(HOST_OUT_EXECUTABLES)/mkbootimg
 BOARD_RAMDISK_USE_LZMA := true
